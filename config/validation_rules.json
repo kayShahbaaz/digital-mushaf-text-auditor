@@ -1,0 +1,24 @@
+{
+  "project": "Digital Mushaf Text Auditor",
+  "version": "0.1",
+  "description": "Configuration settings for Mushaf text validation checks.",
+  "known_verse_counts": {
+    "1": 7,
+    "9": 129,
+    "114": 6
+  },
+  "validation_flags": {
+    "enable_volumetric_check": true,
+    "enable_sequence_check": true,
+    "enable_bismillah_check": true
+  },
+  "bismillah_pattern": "Bismillah ir-Rahman ir-Raheem",
+  "surah_without_bismillah": [
+    9
+  ],
+  "severity_levels": {
+    "CRITICAL": "Verse count mismatch detected.",
+    "HIGH": "Verse sequence issue detected.",
+    "MEDIUM": "Missing Bismillah header detected."
+  }
+}
