@@ -1,0 +1,77 @@
+[2021-05-14 09:15:01] INFO: ============================================================
+[2021-05-14 09:15:01] INFO: Digital Mushaf Text Auditor - Execution Start
+[2021-05-14 09:15:01] INFO: Run Timestamp: 2021-05-14 09:15:01
+[2021-05-14 09:15:01] INFO: ============================================================
+
+[2021-05-14 09:15:01] INFO: Loading configuration from: /project/config/validation_rules.json
+[2021-05-14 09:15:01] INFO: Configuration loaded successfully.
+
+[2021-05-14 09:15:01] INFO: Validation flags - Bismillah: True, Sequence: True, Volumetric: True.
+
+[2021-05-14 09:15:01] INFO: Reading source file: /project/data/raw_source_mushaf.txt
+[2021-05-14 09:15:01] INFO: Source file loaded. Total lines read: 35.
+
+[2021-05-14 09:15:01] INFO: Beginning line-by-line parsing of source file.
+
+[2021-05-14 09:15:01] INFO: Line 5: Detected Surah 1 header.
+[2021-05-14 09:15:01] INFO: Line 6: Bismillah found for Surah 1.
+[2021-05-14 09:15:01] INFO: Line 7: Parsed verse [1:1].
+[2021-05-14 09:15:01] INFO: Line 8: Parsed verse [1:2].
+[2021-05-14 09:15:01] INFO: Line 9: Parsed verse [1:3].
+[2021-05-14 09:15:01] INFO: Line 10: Parsed verse [1:4].
+[2021-05-14 09:15:01] INFO: Line 11: Parsed verse [1:5].
+[2021-05-14 09:15:01] INFO: Line 12: Parsed verse [1:6].
+
+[2021-05-14 09:15:01] INFO: Surah 1 parsing complete. Verses found: 6.
+
+[2021-05-14 09:15:01] INFO: Line 17: Detected Surah 9 header.
+[2021-05-14 09:15:01] INFO: Line 21: Parsed verse [9:1].
+[2021-05-14 09:15:01] INFO: Line 22: Parsed verse [9:2].
+[2021-05-14 09:15:01] INFO: Line 23: Parsed verse [9:3].
+[2021-05-14 09:15:01] INFO: Line 28: Parsed verse [9:5].
+[2021-05-14 09:15:01] INFO: Line 29: Parsed verse [9:6].
+
+[2021-05-14 09:15:01] INFO: Surah 9 parsing complete. Verses found: 5.
+
+[2021-05-14 09:15:01] INFO: Line 31: Detected Surah 114 header.
+[2021-05-14 09:15:01] INFO: Line 34: Parsed verse [114:1].
+[2021-05-14 09:15:01] INFO: Line 35: Parsed verse [114:2].
+[2021-05-14 09:15:01] INFO: Line 36: Parsed verse [114:3].
+[2021-05-14 09:15:01] INFO: Line 37: Parsed verse [114:4].
+[2021-05-14 09:15:01] INFO: Line 38: Parsed verse [114:5].
+[2021-05-14 09:15:01] INFO: Line 39: Parsed verse [114:6].
+
+[2021-05-14 09:15:01] INFO: Surah 114 parsing complete. Verses found: 6.
+
+[2021-05-14 09:15:01] INFO: Parsing complete. Total Surahs detected: 3.
+
+[2021-05-14 09:15:01] INFO: ------------------------------------------------------------
+[2021-05-14 09:15:01] INFO: Beginning validation rule execution.
+[2021-05-14 09:15:01] INFO: ------------------------------------------------------------
+
+[2021-05-14 09:15:01] INFO: --- Validating Surah 1 ---
+[2021-05-14 09:15:01] INFO: Rule 01: Surah 1 Bismillah check PASSED.
+[2021-05-14 09:15:01] INFO: Rule 02: Surah 1 sequence check PASSED.
+[2021-05-14 09:15:01] ERROR: Rule 03 Violation - Surah 1: Expected 7 verses, found 6 verses.
+
+[2021-05-14 09:15:01] INFO: --- Validating Surah 9 ---
+[2021-05-14 09:15:01] INFO: Rule 01: Surah 9 is exempt from Bismillah requirement.
+[2021-05-14 09:15:01] ERROR: Rule 02 Violation - Surah 9: Verse [9:4] missing. Sequence jumped to [9:5] at Line 28.
+
+[2021-05-14 09:15:01] INFO: --- Validating Surah 114 ---
+[2021-05-14 09:15:01] ERROR: Rule 01 Violation - Surah 114: Missing Bismillah header.
+[2021-05-14 09:15:01] INFO: Rule 02: Surah 114 sequence check PASSED.
+[2021-05-14 09:15:01] INFO: Rule 03: Surah 114 volumetric check PASSED. (6/6 verses)
+
+[2021-05-14 09:15:01] INFO: ------------------------------------------------------------
+[2021-05-14 09:15:01] INFO: Validation complete. Total anomalies detected: 3.
+[2021-05-14 09:15:01] INFO: ------------------------------------------------------------
+
+[2021-05-14 09:15:01] INFO: Exporting final summaries to: /project/reports/final_audit_summary.txt
+[2021-05-14 09:15:01] INFO: Final audit report written successfully.
+
+[2021-05-14 09:15:01] INFO: Audit run completed in 0.03 seconds.
+[2021-05-14 09:15:01] INFO: Log written to: /project/logs/audit_execution.log
+[2021-05-14 09:15:01] INFO: Report written to: /project/reports/final_audit_summary.txt
+
+[2021-05-14 09:15:01] INFO: Digital Mushaf Text Auditor - Execution End.
