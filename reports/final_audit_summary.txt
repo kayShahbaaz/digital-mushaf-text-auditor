@@ -1,0 +1,82 @@
+========================================================================
+  DIGITAL MUSHAF TEXT AUDITOR - FINAL AUDIT REPORT
+========================================================================
+
+  EXECUTIVE SUMMARY
+------------------------------------------------------------------------
+  Date of Run          : 2021-05-14 09:15:01
+  Target File          : data/raw_source_mushaf.txt
+  Configuration File   : config/validation_rules.json
+  Overall Audit Status : FAILED
+
+  VOLUMETRIC METRICS
+------------------------------------------------------------------------
+  Total Surahs Scanned : 3
+  Total Anomalies      : 3
+
+  ITEMIZED ANOMALY BREAKDOWN
+------------------------------------------------------------------------
+  Surah    Rule       Error Type                   Severity
+  ----------------------------------------------------------------------
+  1        Rule 03    Volumetric Mismatch          CRITICAL
+  9        Rule 02    Sequence Continuity Break    HIGH
+  114      Rule 01    Missing Bismillah            MEDIUM
+
+  DETAILED ANOMALY DESCRIPTIONS
+------------------------------------------------------------------------
+
+  [Anomaly 1]
+  Surah        : 1
+  Rule         : Rule 03
+  Error Type   : Volumetric Mismatch
+  Severity     : CRITICAL
+  Description  :
+               Surah 1 contains fewer verse markers than expected.
+               Expected total: 7 verses.
+               Detected total: 6 verses.
+               One verse marker appears to be missing from the source.
+
+  [Anomaly 2]
+  Surah        : 9
+  Rule         : Rule 02
+  Error Type   : Sequence Continuity Break
+  Severity     : HIGH
+  Description  :
+               Verse [9:4] is missing from the detected sequence.
+               The source text jumps directly from [9:3] to [9:5],
+               creating a continuity gap in the verse chain.
+
+  [Anomaly 3]
+  Surah        : 114
+  Rule         : Rule 01
+  Error Type   : Missing Bismillah
+  Severity     : MEDIUM
+  Description  :
+               Surah 114 does not contain the expected Bismillah
+               introductory line before the first verse marker.
+
+========================================================================
+  REMEDIATION RECOMMENDATIONS
+========================================================================
+
+  1. Restore Missing Verse Markers (CRITICAL Priority)
+
+    Review affected Surahs against a verified Mushaf source and
+    restore any missing verse markers at their correct positions.
+    Re-run the validation process after corrections are completed.
+
+  2. Repair Verse Sequence Gaps (HIGH Priority)
+
+    Sequence continuity issues should be corrected by restoring
+    missing verse entries and confirming uninterrupted numerical
+    ordering across all verse markers within the Surah.
+
+  3. Restore Missing Bismillah Headers (MEDIUM Priority)
+
+    Ensure that all applicable Surahs begin with the standard
+    Bismillah introductory line. Surah 9 (At-Tawbah) remains
+    exempt from this validation rule.
+
+========================================================================
+  END OF REPORT
+========================================================================
